@@ -114,7 +114,7 @@ export default function TopNav() {
             border: "1px solid #136dec",
             background: "transparent",
             color: "#136dec",
-            fontSize: 14,
+            fontSize: 14, letterSpacing: "-0.2px",
             fontWeight: 500,
             display: "flex",
             alignItems: "center",

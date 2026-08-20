@@ -2,14 +2,26 @@
 
 import React, { useState } from "react";
 import {
-  ActionRowIcon,
-  InsightAvatarIcon,
+  ActionRowAvatar,
+
   TriggerInfoIcon,
   ChevronRightIcon,
   ChevronDownIcon,
   SearchIcon,
   CloseIcon,
 } from "./icons";
+
+function InsightAvatarIcon() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="28" fill="#E7EEFD"/>
+      <path d="M28 14L38 19V28C38 34.1 33.5 39.7 28 41C22.5 39.7 18 34.1 18 28V19L28 14Z" fill="#136dec" opacity="0.18"/>
+      <path fillRule="evenodd" clipRule="evenodd" d="M28 14L38 19V28C38 34.1 33.5 39.7 28 41C22.5 39.7 18 34.1 18 28V19L28 14ZM28 16.4L20 20.8V28C20 33.2 23.6 38 28 39.3C32.4 38 36 33.2 36 28V20.8L28 16.4Z" fill="#136dec"/>
+      <circle cx="28" cy="27" r="3.5" fill="#136dec"/>
+      <rect x="26.5" y="32" width="3" height="4" rx="1.5" fill="#136dec"/>
+    </svg>
+  );
+}
 
 // ─── Exact Figma measurements ─────────────────────────────────────────────────
 //
@@ -404,7 +416,7 @@ function CollapsedRow({ row }: { row: ActionRow }) {
         >
           {/* Avatar 40×40 circle */}
           <div style={{ flexShrink: 0 }}>
-            <ActionRowIcon bg={row.iconBg} iconColor={row.iconColor} />
+            <ActionRowAvatar bg={row.iconBg} iconColor={row.iconColor} />
           </div>
           {/* Text wrapper */}
           <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
@@ -479,7 +491,7 @@ function CollapsedRow({ row }: { row: ActionRow }) {
               border: "1px solid #c6c6c6",
               background: "transparent",
               color: "#111111",
-              fontSize: 14,
+              fontSize: 14, letterSpacing: "-0.2px",
               fontWeight: 500,
               cursor: "pointer",
               display: "flex",
@@ -773,7 +785,7 @@ export default function ActionsPage() {
               paddingTop: 80,
               paddingBottom: 80,
               color: "#9a9a9a",
-              fontSize: 14,
+              fontSize: 14, letterSpacing: "-0.2px",
             }}
           >
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style={{ marginBottom: 12, opacity: 0.3 }}>
