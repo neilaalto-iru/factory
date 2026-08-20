@@ -1,68 +1,61 @@
 "use client";
 
 import React from "react";
-import {
-  LayoutGrid,
-  Search,
-  Bell,
-  Plus,
-  MessageCircle,
-  Sparkles,
-} from "lucide-react";
+import { GridIcon, SearchIcon, BellIcon, PlusIcon, MessageIcon, SparkleIcon } from "./icons";
+
+// Exact from Figma: topbar h=52, buttons h=28, p=4 top/bottom, p=8 left/right, cornerRadius=4
 
 export default function TopNav() {
   return (
     <header
-      className="flex items-center justify-between flex-shrink-0 px-6 border-b"
       style={{
-        height: "var(--topbar-height)",
-        background: "var(--color-bg)",
-        borderColor: "var(--color-border)",
+        height: 52,
+        background: "#ffffff",
+        borderBottom: "1px solid #f1f1f1",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        paddingLeft: 16,
+        paddingRight: 16,
+        flexShrink: 0,
       }}
     >
-      {/* Left */}
-      <div className="flex items-center gap-3">
-        <button
-          className="flex items-center justify-center rounded transition-colors"
-          style={{
-            width: 28,
-            height: 28,
-            color: "var(--color-text-muted)",
-          }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.background = "var(--color-border)")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.background = "transparent")
-          }
-          aria-label="Apps"
-        >
-          <LayoutGrid size={16} />
-        </button>
+      {/* Left: grid icon + search */}
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <NavIconButton aria-label="Apps">
+          <GridIcon color="#474747" />
+        </NavIconButton>
 
-        {/* Search bar */}
+        {/* Search bar — from Figma: Universal Search 232×28 */}
         <div
-          className="flex items-center gap-2 rounded-lg px-3"
           style={{
             width: 280,
-            height: 32,
-            background: "var(--color-gray-bg)",
-            border: "1px solid var(--color-border-mid)",
+            height: 28,
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            paddingLeft: 10,
+            paddingRight: 10,
+            borderRadius: 6,
+            border: "1px solid #e5e5e5",
+            background: "#f7f7f7",
+            cursor: "text",
           }}
         >
-          <Search size={13} style={{ color: "var(--color-text-muted)" }} />
-          <span style={{ fontSize: 14, color: "var(--color-text-muted)", flex: 1 }}>
+          <SearchIcon color="#9a9a9a" />
+          <span style={{ fontSize: 13, color: "#9a9a9a", flex: 1, userSelect: "none" }}>
             Search or ask Iru AI
           </span>
           <kbd
             style={{
               fontSize: 11,
-              color: "var(--color-text-muted)",
+              color: "#9a9a9a",
               fontFamily: "'Fira Sans', monospace",
-              background: "var(--color-bg)",
-              border: "1px solid var(--color-border-mid)",
-              borderRadius: 4,
-              padding: "1px 5px",
+              background: "#ffffff",
+              border: "1px solid #e5e5e5",
+              borderRadius: 3,
+              padding: "0 4px",
+              lineHeight: "16px",
             }}
           >
             ⌘K
@@ -70,87 +63,95 @@ export default function TopNav() {
         </div>
       </div>
 
-      {/* Right */}
-      <div className="flex items-center gap-1">
-        {/* Notification bell */}
-        <button
-          className="relative flex items-center justify-center rounded-lg transition-colors"
-          style={{ width: 32, height: 32, color: "var(--color-text-secondary)" }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.background = "var(--color-border)")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.background = "transparent")
-          }
-          aria-label="Alerts – 7 unread"
-        >
-          <Bell size={16} />
-          <span
-            className="absolute flex items-center justify-center text-white font-medium"
+      {/* Right: alerts, plus, message, Iru AI */}
+      <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+        {/* Alert bell — from Figma: Critical Alerts button 52×28, badge #fbe8e9 stroke #b21920 */}
+        <div style={{ position: "relative" }}>
+          <NavIconButton aria-label="Alerts — 7 unread">
+            <BellIcon color="#474747" />
+          </NavIconButton>
+          <div
             style={{
+              position: "absolute",
               top: 2,
               right: 2,
               width: 16,
               height: 16,
-              borderRadius: 99,
+              borderRadius: 9999,
               background: "#ef4444",
+              border: "1.5px solid #ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               fontSize: 9,
-              border: "1.5px solid white",
+              fontWeight: 600,
+              color: "white",
+              lineHeight: 1,
+              pointerEvents: "none",
             }}
           >
             7
-          </span>
-        </button>
+          </div>
+        </div>
 
-        {/* Plus */}
-        <button
-          className="flex items-center justify-center rounded-lg transition-colors"
-          style={{ width: 32, height: 32, color: "var(--color-text-secondary)" }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.background = "var(--color-border)")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.background = "transparent")
-          }
-          aria-label="New"
-        >
-          <Plus size={16} />
-        </button>
+        <NavIconButton aria-label="New">
+          <PlusIcon color="#474747" />
+        </NavIconButton>
 
-        {/* Message */}
-        <button
-          className="flex items-center justify-center rounded-lg transition-colors"
-          style={{ width: 32, height: 32, color: "var(--color-text-secondary)" }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.background = "var(--color-border)")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.background = "transparent")
-          }
-          aria-label="Messages"
-        >
-          <MessageCircle size={16} />
-        </button>
+        <NavIconButton aria-label="Messages">
+          <MessageIcon color="#474747" />
+        </NavIconButton>
 
-        {/* Iru AI */}
+        {/* Iru AI — from Figma: Button 73×28, stroke #136dec, text #136dec */}
         <button
-          className="flex items-center gap-1.5 rounded-lg px-3 font-medium transition-colors"
           style={{
-            height: 32,
-            color: "var(--color-blue)",
+            height: 28,
+            paddingTop: 4,
+            paddingBottom: 4,
+            paddingLeft: 8,
+            paddingRight: 8,
+            borderRadius: 4,
+            border: "1px solid #136dec",
+            background: "transparent",
+            color: "#136dec",
             fontSize: 14,
+            fontWeight: 500,
+            display: "flex",
+            alignItems: "center",
+            gap: 4,
+            cursor: "pointer",
           }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.background = "var(--color-blue-light)")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.background = "transparent")
-          }
+          onMouseEnter={(e) => (e.currentTarget.style.background = "#e7eefd")}
+          onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
         >
-          <Sparkles size={14} />
+          <SparkleIcon color="#136dec" />
           Iru AI
         </button>
       </div>
     </header>
+  );
+}
+
+function NavIconButton({ children, "aria-label": label }: { children: React.ReactNode; "aria-label": string }) {
+  return (
+    <button
+      style={{
+        width: 28,
+        height: 28,
+        padding: 4,
+        borderRadius: 4,
+        border: "none",
+        background: "transparent",
+        cursor: "pointer",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+      onMouseEnter={(e) => (e.currentTarget.style.background = "#f2f2f2")}
+      onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+      aria-label={label}
+    >
+      {children}
+    </button>
   );
 }
