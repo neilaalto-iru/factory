@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import {
-  SidebarTriggerIcon, HomeIcon, IruMark, NavIcon,
+  SidebarTriggerIcon, HomeIcon, NavIcon,
   EndpointSectionIcon, IdentitySectionIcon, ComplianceSectionIcon,
 } from "./icons";
 
@@ -49,6 +49,32 @@ const NAV_GROUPS = [
   },
 ];
 
+/** Canva brand avatar — rounded square, purple gradient, stylised C mark */
+function CanvaAvatar() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#8B5CF6" />
+          <stop offset="1" stopColor="#6D28D9" />
+        </linearGradient>
+        <clipPath id="cr">
+          <rect width="28" height="28" rx="6" />
+        </clipPath>
+      </defs>
+      <rect width="28" height="28" rx="6" fill="url(#cg)" />
+      {/* Canva "C" mark — open circle with rounded terminals */}
+      <path
+        d="M19.5 10.2C17.9 8.8 15.8 8 13.6 8C9.4 8 6 11.4 6 15.6C6 19.8 9.4 23 13.6 23C15.8 23 17.9 22.2 19.5 20.8"
+        stroke="white"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 function SectionGroupIcon({ title, color }: { title: string; color: string }) {
   if (title === "Endpoint") return <EndpointSectionIcon color={color} size={16} />;
   if (title === "Identity") return <IdentitySectionIcon color={color} size={16} />;
@@ -88,12 +114,12 @@ export default function Sidebar() {
         }}
       >
         {!collapsed && (
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <IruMark size={24} />
-            <span style={{ fontSize: 16, fontWeight: 500, color: "#111111", letterSpacing: "-0.2px", lineHeight: "20px" }}>
-              iru
-            </span>
-          </div>
+          /* Real Iru illustrated lockup — exported from Figma, 95×36 */
+          <img
+            src="/icons/iru-lockup.svg"
+            alt="iru"
+            style={{ height: 36, width: "auto", display: "block", flexShrink: 0 }}
+          />
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}
@@ -191,23 +217,9 @@ export default function Sidebar() {
           onMouseEnter={(e) => (e.currentTarget.style.background = "#f1f1f1")}
           onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
         >
-          {/* Avatar */}
-          <div
-            style={{
-              width: 28,
-              height: 28,
-              borderRadius: 6,
-              background: "#7c3aed",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "white",
-              fontSize: 11,
-              fontWeight: 600,
-              flexShrink: 0,
-            }}
-          >
-            C
+          {/* Canva org avatar — purple rounded square with Canva "C" mark */}
+          <div style={{ flexShrink: 0 }}>
+            <CanvaAvatar />
           </div>
           {!collapsed && (
             <div style={{ overflow: "hidden" }}>

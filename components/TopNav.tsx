@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { GridIcon, SearchIcon, BellIcon, PlusIcon, MessageIcon, SparkleIcon } from "./icons";
+import { GridIcon, SearchIcon, BellIcon, PlusIcon, MessageIcon } from "./icons";
 
 // Exact from Figma: topbar h=52, buttons h=28, p=4 top/bottom, p=8 left/right, cornerRadius=4
 
@@ -65,7 +65,7 @@ export default function TopNav() {
 
       {/* Right: alerts, plus, message, Iru AI */}
       <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-        {/* Alert bell — from Figma: Critical Alerts button 52×28, badge #fbe8e9 stroke #b21920 */}
+        {/* Alert bell — from Figma: Critical Alerts button, badge is an oval/pill */}
         <div style={{ position: "relative" }}>
           <NavIconButton aria-label="Alerts — 7 unread">
             <BellIcon color="#474747" />
@@ -73,20 +73,21 @@ export default function TopNav() {
           <div
             style={{
               position: "absolute",
-              top: 2,
-              right: 2,
-              width: 16,
-              height: 16,
-              borderRadius: 9999,
-              background: "#ef4444",
+              top: 0,
+              right: 0,
+              minWidth: 18,
+              height: 13,
+              borderRadius: 6,
+              background: "#e5222a",
               border: "1.5px solid #ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 9,
-              fontWeight: 600,
+              fontSize: 8,
+              fontWeight: 700,
               color: "white",
               lineHeight: 1,
+              padding: "0 3px",
               pointerEvents: "none",
             }}
           >
@@ -102,7 +103,7 @@ export default function TopNav() {
           <MessageIcon color="#474747" />
         </NavIconButton>
 
-        {/* Iru AI — from Figma: Button 73×28, stroke #136dec, text #136dec */}
+        {/* Iru AI — from Figma: plain blue text, no border, no icon */}
         <button
           style={{
             height: 28,
@@ -111,20 +112,17 @@ export default function TopNav() {
             paddingLeft: 8,
             paddingRight: 8,
             borderRadius: 4,
-            border: "1px solid #136dec",
+            border: "none",
             background: "transparent",
             color: "#136dec",
-            fontSize: 14, letterSpacing: "-0.2px",
+            fontSize: 14,
+            letterSpacing: "-0.2px",
             fontWeight: 500,
-            display: "flex",
-            alignItems: "center",
-            gap: 4,
             cursor: "pointer",
           }}
           onMouseEnter={(e) => (e.currentTarget.style.background = "#e7eefd")}
           onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
         >
-          <SparkleIcon color="#136dec" />
           Iru AI
         </button>
       </div>

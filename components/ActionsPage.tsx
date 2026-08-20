@@ -120,17 +120,16 @@ const ACTION_ROWS: ActionRow[] = [
 // ─── Insight card (expanded) ──────────────────────────────────────────────────
 function InsightCard({ onClose }: { onClose: () => void }) {
   return (
-    // Outer: bg=#fcfcfc, stroke=#e2e2e2, pt=24 pb=24 pl=24 pr=24 gap=20
+    // Outer: bg=#fcfcfc, only top/bottom borders (like a table row), pt=24 pb=24 pl=24 pr=24 gap=20
     <div
       style={{
         background: "#fcfcfc",
-        border: "1px solid #e2e2e2",
-        borderRadius: 0,
+        borderTop: "1px solid #e2e2e2",
+        borderBottom: "1px solid #e2e2e2",
         padding: 24,
         display: "flex",
         flexDirection: "column",
         gap: 20,
-        marginBottom: 0,
       }}
     >
       {/* Header card: bg=#ffffff, stroke=#e2e2e2, cornerRadius=8, p=20, gap=12 */}
@@ -577,11 +576,11 @@ export default function ActionsPage() {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
 
-      {/* Page title — from Figma: Page Headers 1208×36, Container pl=24 pr=24 */}
+      {/* Page title — from Figma: Page Headers 1208×36. pt=24, no bottom pad (filter bar provides its own top spacing) */}
       <div
         style={{
           paddingTop: 24,
-          paddingBottom: 24,
+          paddingBottom: 0,
           paddingLeft: 24,
           paddingRight: 24,
           flexShrink: 0,
@@ -595,7 +594,7 @@ export default function ActionsPage() {
       {/* Filter bar — from Figma: pt=24 pb=24 pl=24 pr=24, content h=28, total=76 */}
       <div
         style={{
-          paddingTop: 0,
+          paddingTop: 24,
           paddingBottom: 24,
           paddingLeft: 24,
           paddingRight: 24,
